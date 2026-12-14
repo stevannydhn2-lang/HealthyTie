@@ -3,1996 +3,1056 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Heltytie — Sistem Informasi Operasional Toko &amp; Pesanan (DFD Level 1)</title>
+  <title>HEALTHY TIE (Heltytie) — Helty Parfait &amp; Banana Pudding Yogurt</title>
   <style>
     :root {
-      --bg: #f6f8f7;
-      --surface: #ffffff;
-      --surface-alt: #f0f5f2;
-      --border: #d9e4dd;
-      --text: #16241d;
-      --muted: #556b5f;
-      --primary: #1b6b4b;
-      --primary-dark: #124d35;
-      --primary-light: #e4f2eb;
-      --accent: #c87d28;
-      --accent-light: #fdf3e7;
-      --danger: #b83232;
-      --danger-light: #fdecec;
-      --info: #1d5d8c;
-      --info-light: #e8f2fa;
-      --radius: 12px;
-      --shadow: 0 4px 18px rgba(22, 36, 29, 0.06);
+      --emerald: #134e3a;
+      --emerald-mid: #1c6b50;
+      --emerald-soft: #e6f2ed;
+      --cream: #faf7f0;
+      --cream-card: #ffffff;
+      --border: #e2dccb;
+      --honey: #d48b28;
+      --honey-soft: #fdf2df;
+      --text: #162620;
+      --muted: #566b62;
+      --danger: #b53434;
+      --danger-soft: #fdecec;
+      --radius: 14px;
+      --shadow: 0 8px 26px rgba(19, 78, 58, 0.08);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
-      background: var(--bg);
+      background: var(--cream);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
-    header.topbar {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
+    header.navbar {
       position: sticky;
       top: 0;
       z-index: 40;
-      box-shadow: 0 2px 10px rgba(22, 36, 29, 0.04);
+      background: rgba(250, 247, 240, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
     }
 
-    .topbar-inner {
-      max-width: 1360px;
+    .nav-inner {
+      max-width: 1180px;
       margin: 0 auto;
       padding: 14px 20px;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--text);
     }
 
-    .brand-badge {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--primary), #2a8c63);
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--emerald), var(--emerald-mid));
       color: #fff;
-      font-weight: 700;
+      font-weight: 800;
+      font-size: 15px;
       display: grid;
       place-items: center;
-      font-size: 16px;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.6px;
     }
 
-    .brand h1 {
+    .brand-name {
       font-size: 17px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .brand p {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .topbar-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .btn {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      padding: 8px 13px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .btn:hover {
-      background: var(--surface-alt);
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-dark);
-    }
-
-    .btn-danger {
-      background: var(--danger-light);
-      border-color: #f3c4c4;
-      color: var(--danger);
-    }
-
-    .btn-danger:hover {
-      background: #fbd9d9;
-    }
-
-    .btn-sm {
-      padding: 5px 10px;
-      font-size: 12px;
-    }
-
-    .nav-strip {
-      max-width: 1360px;
-      margin: 0 auto;
-      padding: 0 20px 12px;
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-    }
-
-    .nav-tab {
-      border: 1px solid transparent;
-      background: var(--surface-alt);
-      color: var(--muted);
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.15s ease;
-    }
-
-    .nav-tab:hover {
-      color: var(--text);
-      background: var(--primary-light);
-    }
-
-    .nav-tab.active {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    main.container {
-      max-width: 1360px;
-      margin: 22px auto 60px;
-      padding: 0 20px;
-    }
-
-    .view-section {
-      display: none;
-    }
-
-    .view-section.active {
-      display: block;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    @media (max-width: 1024px) {
-      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .grid-2 { grid-template-columns: 1fr; }
-    }
-
-    @media (max-width: 600px) {
-      .grid-4, .grid-3 { grid-template-columns: 1fr; }
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow);
-      margin-bottom: 18px;
-    }
-
-    .card-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .card-title {
-      font-size: 16px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .pill-code {
-      background: var(--primary-light);
-      color: var(--primary-dark);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-    }
-
-    .kpi-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      box-shadow: var(--shadow);
-    }
-
-    .kpi-label {
-      font-size: 12px;
-      color: var(--muted);
-      font-weight: 600;
-      text-transform: uppercase;
+      font-weight: 800;
       letter-spacing: 0.4px;
+      color: var(--emerald);
+      line-height: 1.15;
     }
 
-    .kpi-value {
-      font-size: 24px;
-      font-weight: 800;
-      margin: 4px 0;
-      color: var(--text);
-    }
-
-    .kpi-sub {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .dfd-map {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(150px, 1fr));
-      gap: 12px;
-      margin: 12px 0 8px;
-      overflow-x: auto;
-    }
-
-    .dfd-node {
-      border: 1.5px solid var(--border);
-      background: var(--surface-alt);
-      border-radius: 10px;
-      padding: 12px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .dfd-node:hover {
-      border-color: var(--primary);
-      background: var(--primary-light);
-      transform: translateY(-2px);
-    }
-
-    .dfd-node .code {
-      font-weight: 800;
-      font-size: 13px;
-      color: var(--primary-dark);
-    }
-
-    .dfd-node .name {
-      font-weight: 700;
-      font-size: 14px;
-      margin: 3px 0;
-    }
-
-    .dfd-node .desc {
+    .brand-sub {
       font-size: 11.5px;
       color: var(--muted);
     }
 
-    .form-grid {
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .nav-links a {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-links a:hover { color: var(--emerald-mid); }
+
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .btn:hover { background: var(--emerald-soft); }
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #fff;
+    }
+
+    .btn-primary:hover { background: var(--emerald-mid); }
+
+    .btn-honey {
+      background: var(--honey);
+      border-color: var(--honey);
+      color: #fff;
+    }
+
+    .btn-honey:hover { background: #ba771d; }
+
+    .btn-sm { padding: 6px 11px; font-size: 12.5px; }
+
+    .cart-count {
+      background: var(--honey);
+      color: #fff;
+      font-size: 11.5px;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    .hero {
+      max-width: 1180px;
+      margin: 26px auto 12px;
+      padding: 0 20px;
+    }
+
+    .hero-box {
+      background: linear-gradient(135deg, var(--emerald) 0%, #1d644b 68%, #2a785c 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 44px 38px;
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 28px;
+      align-items: center;
+      box-shadow: var(--shadow);
+    }
+
+    @media (max-width: 860px) {
+      .hero-box { grid-template-columns: 1fr; padding: 30px 22px; }
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #fde6b8;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: 36px;
+      line-height: 1.18;
+      margin-bottom: 12px;
+      font-weight: 800;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 27px; }
+    }
+
+    .hero p {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 540px;
+      margin-bottom: 22px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .hero-panel {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .hero-panel h3 {
+      font-size: 14px;
+      color: #fde6b8;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .rule-item {
+      display: flex;
+      gap: 10px;
+      font-size: 13.5px;
+      margin-bottom: 10px;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .rule-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--honey);
+      color: #fff;
+      font-weight: 800;
+      font-size: 11px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    section.band {
+      max-width: 1180px;
+      margin: 34px auto;
+      padding: 0 20px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .section-head h2 {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--emerald);
+    }
+
+    .section-head p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .menu-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+      gap: 20px;
     }
 
-    @media (max-width: 640px) {
-      .form-grid { grid-template-columns: 1fr; }
+    @media (max-width: 780px) {
+      .menu-grid { grid-template-columns: 1fr; }
     }
 
-    .form-group {
+    .product-card {
+      background: var(--cream-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      gap: 5px;
     }
 
-    .form-group.full {
-      grid-column: 1 / -1;
+    .product-art {
+      height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px;
     }
 
-    label {
-      font-size: 12.5px;
-      font-weight: 600;
+    .art-parfait {
+      background: linear-gradient(135deg, #e7f3ec, #f9ebd2);
+    }
+
+    .art-banana {
+      background: linear-gradient(135deg, #fbf0d3, #e6f2ed);
+    }
+
+    .art-tag {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--emerald);
+      background: rgba(255, 255, 255, 0.85);
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+
+    .product-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .product-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .product-title {
+      font-size: 19px;
+      font-weight: 800;
       color: var(--text);
+    }
+
+    .product-price {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--emerald);
+      white-space: nowrap;
+    }
+
+    .product-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .product-foot {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .tracker-card {
+      background: var(--cream-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
     }
 
     input, select, textarea {
       width: 100%;
-      padding: 9px 11px;
+      padding: 10px 12px;
       border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 13.5px;
+      border-radius: 10px;
+      font-size: 14px;
       font-family: inherit;
       background: #fff;
       color: var(--text);
     }
 
     input:focus, select:focus, textarea:focus {
-      outline: 2px solid rgba(27, 107, 75, 0.25);
-      border-color: var(--primary);
+      outline: 2px solid rgba(28, 107, 80, 0.24);
+      border-color: var(--emerald-mid);
     }
 
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
+    .sample-chips {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .chip {
       border: 1px solid var(--border);
-      border-radius: 10px;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-      background: #fff;
-    }
-
-    th, td {
-      padding: 10px 12px;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-    }
-
-    th {
-      background: var(--surface-alt);
+      background: var(--cream);
+      color: var(--emerald);
       font-weight: 700;
-      color: var(--text);
-      white-space: nowrap;
-    }
-
-    tr:last-child td {
-      border-bottom: none;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 3px 8px;
+      font-size: 12px;
+      padding: 4px 10px;
       border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      white-space: nowrap;
+      cursor: pointer;
     }
 
-    .b-wait { background: var(--accent-light); color: #8c5312; }
-    .b-proc { background: var(--info-light); color: var(--info); }
-    .b-ready { background: #e8f5ee; color: var(--primary-dark); }
-    .b-done { background: var(--primary); color: #fff; }
-    .b-hold { background: #fff3cd; color: #7a5800; }
-    .b-cancel { background: var(--danger-light); color: var(--danger); }
-    .b-repack { background: #fce8f3; color: #961b5b; }
+    .chip:hover { background: var(--emerald-soft); }
 
-    .toast-box {
+    .steps-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(120px, 1fr));
+      gap: 10px;
+      margin: 18px 0;
+      overflow-x: auto;
+    }
+
+    .step-box {
+      border: 1.5px solid var(--border);
+      background: var(--cream);
+      border-radius: 11px;
+      padding: 12px;
+      font-size: 12.5px;
+    }
+
+    .step-box.done {
+      border-color: var(--emerald-mid);
+      background: var(--emerald-soft);
+    }
+
+    .step-box.current {
+      border-color: var(--honey);
+      background: var(--honey-soft);
+    }
+
+    .step-code {
+      font-weight: 800;
+      font-size: 11.5px;
+      color: var(--emerald);
+    }
+
+    .step-name {
+      font-weight: 700;
+      margin-top: 2px;
+      color: var(--text);
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+    }
+
+    .status-pill.warn {
+      background: var(--honey-soft);
+      color: #8f5610;
+    }
+
+    /* Drawer Keranjang */
+    .drawer-backdrop {
       position: fixed;
-      right: 20px;
-      bottom: 20px;
-      z-index: 99;
+      inset: 0;
+      background: rgba(22, 38, 32, 0.48);
+      z-index: 60;
+      display: none;
+      justify-content: flex-end;
+    }
+
+    .drawer-backdrop.open { display: flex; }
+
+    .drawer {
+      width: 100%;
+      max-width: 440px;
+      height: 100%;
+      background: var(--cream-card);
+      padding: 22px;
+      overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      max-width: 380px;
+      gap: 16px;
+      box-shadow: -8px 0 30px rgba(0, 0, 0, 0.16);
     }
 
-    .toast {
-      background: var(--text);
-      color: #fff;
-      padding: 11px 15px;
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--cream);
+      margin-bottom: 8px;
+    }
+
+    .qty-ctrl {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 11px;
+    }
+
+    label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .alert-err {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #f2c2c2;
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      margin-bottom: 10px;
+      display: none;
+    }
+
+    .alert-ok {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid #bcdccf;
+      padding: 12px 14px;
       border-radius: 10px;
       font-size: 13px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
-      border-left: 4px solid #43c48d;
     }
 
-    .toast.error {
-      border-left-color: #ff6b6b;
-    }
-
-    .alert-box {
-      padding: 11px 14px;
-      border-radius: 9px;
-      font-size: 13px;
-      margin-bottom: 12px;
-    }
-
-    .alert-info {
-      background: var(--info-light);
-      color: var(--info);
-      border: 1px solid #c3def5;
-    }
-
-    .alert-warn {
-      background: var(--accent-light);
-      color: #7d490e;
-      border: 1px solid #f4d2a8;
-    }
-
-    .muted {
-      color: var(--muted);
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 22px 20px;
+      text-align: center;
       font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 40px;
     }
 
     .mono {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 12px;
-    }
-
-    .flex-gap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <div class="brand-badge">HT</div>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#beranda" class="brand">
+        <div class="brand-mark">HT</div>
         <div>
-          <h1>Heltytie — Sistem Informasi Operasional Toko &amp; Pesanan</h1>
-          <p>Simulasi Interaktif Pemodelan DFD Level 1 (P1–P5, DS1–DS5 &amp; Aliran Data 1–29) · Kelompok 6</p>
+          <div class="brand-name">HEALTHY TIE</div>
+          <div class="brand-sub">Heltytie · Fresh Yogurt Dessert Store</div>
         </div>
-      </div>
-      <div class="topbar-actions">
-        <button class="btn btn-sm" id="btnExportJson">Export JSON</button>
-        <button class="btn btn-sm" id="btnTriggerImport">Import JSON</button>
-        <input type="file" id="fileImportJson" accept=".json,application/json" style="display:none" />
-        <button class="btn btn-danger btn-sm" id="btnResetDemo">Reset Data Demo</button>
-      </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#menu">Menu</a>
+        <a href="#lacak">Lacak Pesanan</a>
+      </nav>
+      <button class="btn btn-primary btn-sm" id="btnOpenCart">
+        Keranjang <span class="cart-count" id="cartBadge">0</span>
+      </button>
     </div>
-    <nav class="nav-strip" id="mainNav">
-      <button class="nav-tab active" data-tab="dashboard">Dashboard &amp; Alur DFD</button>
-      <button class="nav-tab" data-tab="p1">P1 Pencatatan Pesanan</button>
-      <button class="nav-tab" data-tab="p2">P2 Verifikasi Pembayaran</button>
-      <button class="nav-tab" data-tab="p3">P3 Stok &amp; Produksi</button>
-      <button class="nav-tab" data-tab="p4">P4 Pengemasan</button>
-      <button class="nav-tab" data-tab="p5">P5 Penyerahan Pesanan</button>
-      <button class="nav-tab" data-tab="datastores">Data Store (DS1–DS5)</button>
-      <button class="nav-tab" data-tab="flows">Log Aliran Data (1–29)</button>
-    </nav>
   </header>
 
-  <main class="container">
-    <!-- DASHBOARD -->
-    <section id="tab-dashboard" class="view-section active">
-      <div class="grid-4" id="kpiGrid"></div>
-
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">Peta Proses DFD Level 1 <span class="pill-code">Klik Proses untuk Membuka</span></div>
-          <span class="muted">Entitas Luar: Pelanggan (E1), Kasir (E2), Finance (E3), Dapur (E4), Packaging (E5), Kurir (E6)</span>
+  <main id="beranda">
+    <div class="hero">
+      <div class="hero-box">
+        <div>
+          <span class="eyebrow">Fresh Daily · Ambil di Toko &amp; Antar Kurir</span>
+          <h1>Dessert Yogurt Segar, Pesanan Terpantau Rapi dari P1 sampai P5.</h1>
+          <p>
+            Pesan langsung <strong>Helty Parfait</strong> dan <strong>Banana Pudding Yogurt</strong> dari toko fisik Heltytie. Setiap pesanan mendapat ID unik dan status yang terhubung mulai dari pencatatan, verifikasi pembayaran, dapur, pengemasan, hingga serah terima.
+          </p>
+          <div class="hero-actions">
+            <a href="#menu" class="btn btn-honey">Pilih Menu Sekarang</a>
+            <a href="#lacak" class="btn" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.3);">Lacak Status Pesanan</a>
+          </div>
         </div>
-        <div class="dfd-map">
-          <div class="dfd-node" data-jump="p1">
-            <div class="code">P1 · Aliran 1–5</div>
-            <div class="name">Pencatatan Pesanan</div>
-            <div class="desc">Terima input pesanan, buat ID unik, simpan ke DS1, kirim ke P2.</div>
+        <div class="hero-panel">
+          <h3>Alur Layanan Toko Heltytie</h3>
+          <div class="rule-item">
+            <span class="rule-dot">1</span>
+            <span>Data pesanan wajib lengkap (produk, jumlah &gt; 0, kontak, metode serah, dan alamat bila diantar).</span>
           </div>
-          <div class="dfd-node" data-jump="p2">
-            <div class="code">P2 · Aliran 6–13</div>
-            <div class="name">Verifikasi Pembayaran</div>
-            <div class="desc">Periksa bukti bayar, simpan DS2 &amp; DS5, teruskan jika VALID.</div>
+          <div class="rule-item">
+            <span class="rule-dot">2</span>
+            <span>Dapur menyiapkan produk setelah pembayaran dinyatakan <strong>VALID</strong> oleh Finance.</span>
           </div>
-          <div class="dfd-node" data-jump="p3">
-            <div class="code">P3 · Aliran 14–20</div>
-            <div class="name">Stok &amp; Produksi</div>
-            <div class="desc">Cek DS3, siapkan produk di Dapur, update stok keluar &amp; DS1.</div>
-          </div>
-          <div class="dfd-node" data-jump="p4">
-            <div class="code">P4 · Aliran 21–24</div>
-            <div class="name">Pengemasan</div>
-            <div class="desc">Cetak packing slip, cek kemasan (LOLOS / RE-PACK), update DS1.</div>
-          </div>
-          <div class="dfd-node" data-jump="p5">
-            <div class="code">P5 · Aliran 25–29</div>
-            <div class="name">Penyerahan Pesanan</div>
-            <div class="desc">Proses AMBIL DI TOKO atau ANTAR kurir, catat DS4 &amp; status akhir.</div>
+          <div class="rule-item">
+            <span class="rule-dot">3</span>
+            <span>Kemasan diperiksa terlebih dahulu (<strong>LOLOS</strong> / <strong>RE-PACK</strong>) sebelum diserahkan.</span>
           </div>
         </div>
       </div>
+    </div>
 
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">Pemantau Pesanan Aktif (DS1)</div>
-          <div class="flex-gap">
-            <input type="text" id="dashSearch" placeholder="Cari ID pesanan, nama pelanggan, atau status..." style="width:260px" />
-            <select id="dashStatusFilter" style="width:200px">
-              <option value="ALL">Semua Status</option>
-              <option value="MENUNGGU PEMBAYARAN">MENUNGGU PEMBAYARAN</option>
-              <option value="DIPROSES">DIPROSES</option>
-              <option value="SIAP SERAH">SIAP SERAH</option>
-              <option value="DISERAHKAN">DISERAHKAN</option>
-              <option value="SELESAI">SELESAI</option>
-              <option value="DITUNDA">DITUNDA</option>
-              <option value="DIBATALKAN">DIBATALKAN</option>
-            </select>
-          </div>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>ID Pesanan</th>
-                <th>Tanggal</th>
-                <th>Pelanggan &amp; Kontak</th>
-                <th>Rincian Produk</th>
-                <th>Total</th>
-                <th>Metode &amp; Alamat</th>
-                <th>Status Pesanan</th>
-                <th>Status Bayar</th>
-                <th>Kemasan</th>
-              </tr>
-            </thead>
-            <tbody id="dashOrdersBody"></tbody>
-          </table>
+    <section class="band" id="menu">
+      <div class="section-head">
+        <div>
+          <h2>Menu Heltytie</h2>
+          <p>Dua produk andalan berbahan yogurt dan puding yang disiapkan segar.</p>
         </div>
       </div>
-
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">Aktivitas Aliran Data Terbaru</div>
-          <button class="btn btn-sm" data-jump="flows">Lihat Semua 29 Aliran</button>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>Waktu</th>
-                <th>Asal → Tujuan</th>
-                <th>Nama Aliran Data</th>
-                <th>Ringkasan Isi</th>
-              </tr>
-            </thead>
-            <tbody id="dashRecentFlowsBody"></tbody>
-          </table>
-        </div>
-      </div>
+      <div class="menu-grid" id="menuGrid"></div>
     </section>
 
-    <!-- P1 -->
-    <section id="tab-p1" class="view-section">
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-header">
-            <div class="card-title">P1: Pencatatan Pesanan <span class="pill-code">FR-01 · Aliran 1–5</span></div>
-          </div>
-          <div class="alert-box alert-info">
-            Aturan organisasi: data pesanan wajib lengkap (produk, jumlah &gt; 0, nama, kontak, metode serah). Jika metode <strong>ANTAR</strong>, alamat wajib diisi.
-          </div>
-          <form id="formP1" class="form-grid">
-            <div class="form-group">
-              <label for="p1CustomerName">Nama Pelanggan (E1)</label>
-              <input type="text" id="p1CustomerName" placeholder="Contoh: Nadia Pratama" required />
-            </div>
-            <div class="form-group">
-              <label for="p1Contact">Kontak (HP / WhatsApp)</label>
-              <input type="text" id="p1Contact" placeholder="Contoh: 0812-9876-5432" required />
-            </div>
-            <div class="form-group">
-              <label for="p1QtyParfait">Jumlah Helty Parfait (Rp25.000 / pcs)</label>
-              <input type="number" id="p1QtyParfait" min="0" value="1" />
-            </div>
-            <div class="form-group">
-              <label for="p1QtyBanana">Jumlah Banana Pudding Yogurt (Rp22.000 / pcs)</label>
-              <input type="number" id="p1QtyBanana" min="0" value="0" />
-            </div>
-            <div class="form-group">
-              <label for="p1DeliveryMethod">Metode Serah</label>
-              <select id="p1DeliveryMethod">
-                <option value="AMBIL DI TOKO">AMBIL DI TOKO</option>
-                <option value="ANTAR">ANTAR</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="p1CashierNote">Petugas Kasir (E2)</label>
-              <input type="text" id="p1CashierName" value="Kasir Toko Heltytie" />
-            </div>
-            <div class="form-group full" id="p1AddressGroup">
-              <label for="p1Address">Alamat Pengiriman (Wajib jika metode ANTAR)</label>
-              <textarea id="p1Address" rows="2" placeholder="Masukkan alamat lengkap tujuan pengiriman..."></textarea>
-            </div>
-            <div class="form-group full">
-              <div class="flex-gap" style="justify-content:space-between; background:var(--surface-alt); padding:10px 12px; border-radius:8px;">
-                <span>Estimasi Total Tagihan:</span>
-                <strong id="p1EstimatedTotal" style="font-size:16px; color:var(--primary-dark);">Rp25.000</strong>
-              </div>
-            </div>
-            <div class="form-group full">
-              <button type="submit" class="btn btn-primary">Simpan Pesanan &amp; Teruskan ke P2</button>
-            </div>
-          </form>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <div class="card-title">Konfirmasi Pesanan Terakhir (Aliran 3)</div>
-          </div>
-          <div id="p1LastConfirmation">
-            <p class="muted">Belum ada pesanan baru pada sesi ini. Buat pesanan di formulir sebelah kiri untuk melihat konfirmasi ID pesanan dan rincian tagihan.</p>
-          </div>
+    <section class="band" id="lacak">
+      <div class="section-head">
+        <div>
+          <h2>Lacak Status Pesanan (P1–P5)</h2>
+          <p>Masukkan ID pesanan Anda untuk melihat posisi proses terbaru secara langsung.</p>
         </div>
       </div>
-    </section>
-
-    <!-- P2 -->
-    <section id="tab-p2" class="view-section">
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">P2: Verifikasi Pembayaran <span class="pill-code">FR-02 · Aliran 6–13</span></div>
-          <span class="muted">Pembayaran harus VALID sebelum pesanan diteruskan ke Dapur (P3)</span>
+      <div class="tracker-card">
+        <div class="search-row">
+          <input type="text" id="trackInput" placeholder="Masukkan ID pesanan (contoh: HLT-001)" style="flex:1; min-width:220px;" />
+          <button class="btn btn-primary" id="btnTrackOrder">Cek Status</button>
         </div>
-        <div class="alert-box alert-warn">
-          Jika pembayaran ditandai <strong>GAGAL</strong>, catatan alasan wajib diisi. Status pesanan menjadi <strong>DITUNDA</strong>, tidak masuk ke Dapur, dan info pembayaran dikirim ke Pelanggan (Aliran 13).
+        <div class="sample-chips">
+          <span>Contoh cepat:</span>
+          <button type="button" class="chip" data-sample="HLT-001">HLT-001</button>
+          <button type="button" class="chip" data-sample="HLT-002">HLT-002</button>
+          <button type="button" class="chip" data-sample="HLT-003">HLT-003</button>
+          <button type="button" class="chip" data-sample="HLT-004">HLT-004</button>
         </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>ID Pesanan</th>
-                <th>Pelanggan</th>
-                <th>Tagihan</th>
-                <th>Metode Bayar &amp; Bukti (Aliran 6)</th>
-                <th>Status Saat Ini</th>
-                <th>Verifikasi Finance (E3)</th>
-                <th>Aksi</th>
-              </tr>
-            </thead>
-            <tbody id="p2VerifyBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- P3 -->
-    <section id="tab-p3" class="view-section">
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-header">
-            <div class="card-title">Stok Produk Saat Ini (DS3) <span class="pill-code">FR-03 · Aliran 14 &amp; 17</span></div>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Kode</th>
-                  <th>Nama Produk</th>
-                  <th>Stok Awal</th>
-                  <th>Keluar</th>
-                  <th>Stok Akhir</th>
-                  <th>Tambah Stok Awal</th>
-                </tr>
-              </thead>
-              <tbody id="p3StockBody"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <div class="card-title">Antrean Produksi Dapur (E4) <span class="pill-code">Aliran 15–20</span></div>
-          </div>
-          <p class="muted" style="margin-bottom:10px;">Hanya pesanan dengan pembayaran <strong>VALID</strong> yang masuk ke daftar siapkan Dapur.</p>
-          <div id="p3QueueContainer"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- P4 -->
-    <section id="tab-p4" class="view-section">
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">P4: Pengemasan &amp; Pemeriksaan Kemasan <span class="pill-code">FR-04 · Aliran 21–24</span></div>
-          <span class="muted">Pesanan hanya dapat diserahkan setelah kemasan dinyatakan LOLOS</span>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>ID Pesanan</th>
-                <th>Packing Slip (Aliran 21)</th>
-                <th>Metode Serah</th>
-                <th>Status Kemasan</th>
-                <th>Catatan &amp; Pemeriksaan (Aliran 22)</th>
-              </tr>
-            </thead>
-            <tbody id="p4PackBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- P5 -->
-    <section id="tab-p5" class="view-section">
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">P5: Penyerahan Pesanan <span class="pill-code">FR-05 · Aliran 25–29</span></div>
-          <span class="muted">Menangani AMBIL DI TOKO maupun ANTAR oleh Kurir (E6)</span>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>ID Pesanan</th>
-                <th>Pelanggan &amp; Tujuan</th>
-                <th>Metode Serah</th>
-                <th>Status Pesanan</th>
-                <th>Pencatatan Serah Terima (DS4)</th>
-              </tr>
-            </thead>
-            <tbody id="p5HandoverBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- DATA STORES -->
-    <section id="tab-datastores" class="view-section">
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">DS1: Data Pesanan</div>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>ID Pesanan</th>
-                <th>Tanggal</th>
-                <th>Nama</th>
-                <th>Kontak</th>
-                <th>Produk &amp; Jumlah</th>
-                <th>Metode</th>
-                <th>Alamat</th>
-                <th>Total</th>
-                <th>Status</th>
-              </tr>
-            </thead>
-            <tbody id="ds1Body"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-header">
-            <div class="card-title">DS2: Data Pembayaran</div>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>ID Bayar</th>
-                  <th>ID Pesanan</th>
-                  <th>Nominal</th>
-                  <th>Metode &amp; Bukti</th>
-                  <th>Status</th>
-                  <th>Catatan</th>
-                </tr>
-              </thead>
-              <tbody id="ds2Body"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <div class="card-title">DS5: Data Keuangan</div>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>ID Transaksi</th>
-                  <th>ID Pesanan</th>
-                  <th>Nilai Transaksi</th>
-                  <th>Status Bayar</th>
-                  <th>Waktu</th>
-                </tr>
-              </thead>
-              <tbody id="ds5Body"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-header">
-            <div class="card-title">DS3: Data Stok Produk</div>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Kode</th>
-                  <th>Produk</th>
-                  <th>Stok Awal</th>
-                  <th>Keluar</th>
-                  <th>Stok Akhir</th>
-                </tr>
-              </thead>
-              <tbody id="ds3Body"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <div class="card-title">DS4: Data Serah Terima</div>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>ID Pesanan</th>
-                  <th>Metode</th>
-                  <th>Kurir / Penerima</th>
-                  <th>Bukti Serah Terima</th>
-                  <th>Status</th>
-                  <th>Waktu</th>
-                </tr>
-              </thead>
-              <tbody id="ds4Body"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- LOG ALIRAN DATA 1-29 -->
-    <section id="tab-flows" class="view-section">
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">Log Aliran Data 1–29 <span class="pill-code">DFD Level 1</span></div>
-          <div class="flex-gap">
-            <input type="text" id="flowSearch" placeholder="Cari nomor, nama aliran, asal/tujuan..." style="width:260px" />
-            <select id="flowFilterMode" style="width:190px">
-              <option value="ALL">Semua Aliran (1–29)</option>
-              <option value="TRIGGERED">Sudah Terjadi di Simulasi</option>
-            </select>
-          </div>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>No</th>
-                <th>Asal</th>
-                <th>Nama Aliran Data</th>
-                <th>Tujuan</th>
-                <th>Isi Singkat</th>
-                <th>Status Simulasi</th>
-                <th>Aktivitas Terakhir</th>
-              </tr>
-            </thead>
-            <tbody id="flowsMasterBody"></tbody>
-          </table>
-        </div>
+        <div id="trackResult"></div>
       </div>
     </section>
   </main>
 
-  <div class="toast-box" id="toastBox"></div>
+  <!-- Drawer Keranjang & Checkout -->
+  <div class="drawer-backdrop" id="cartBackdrop">
+    <aside class="drawer" aria-label="Keranjang Belanja">
+      <div class="drawer-head">
+        <div>
+          <h3 style="font-size:17px;color:var(--emerald);">Keranjang &amp; Pemesanan</h3>
+          <p style="font-size:12px;color:var(--muted);">Tersimpan otomatis di browser Anda</p>
+        </div>
+        <button class="btn btn-sm" id="btnCloseCart">Tutup</button>
+      </div>
+
+      <div id="cartItemsContainer"></div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:11px 13px;background:var(--emerald-soft);border-radius:10px;font-weight:800;color:var(--emerald);">
+        <span>Total Tagihan</span>
+        <span id="cartTotalText">Rp0</span>
+      </div>
+
+      <div class="alert-err" id="checkoutError"></div>
+      <div id="checkoutSuccess"></div>
+
+      <form id="checkoutForm">
+        <div class="form-group">
+          <label for="custName">Nama Pelanggan</label>
+          <input type="text" id="custName" placeholder="Contoh: Nadia Pratama" required />
+        </div>
+        <div class="form-group">
+          <label for="custContact">Nomor HP / WhatsApp</label>
+          <input type="text" id="custContact" placeholder="Contoh: 0812-3456-7890" required />
+        </div>
+        <div class="form-group">
+          <label for="deliveryMethod">Metode Serah</label>
+          <select id="deliveryMethod">
+            <option value="AMBIL DI TOKO">AMBIL DI TOKO</option>
+            <option value="ANTAR">ANTAR</option>
+          </select>
+        </div>
+        <div class="form-group" id="addressWrap" style="display:none;">
+          <label for="custAddress">Alamat Pengiriman (Wajib untuk ANTAR)</label>
+          <textarea id="custAddress" rows="2" placeholder="Masukkan alamat lengkap tujuan..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:4px;">
+          Buat Pesanan Sekarang
+        </button>
+      </form>
+    </aside>
+  </div>
+
+  <footer>
+    <strong>HEALTHY TIE (Heltytie)</strong> · Sistem Informasi Operasional Toko &amp; Pesanan (DFD Level 1: P1–P5)
+  </footer>
 
   <script>
-    const STORAGE_KEY = "heltytie_dfd_v1";
-    const PRICES = {
-      PARFAIT: 25000,
-      BANANA: 22000
-    };
+    const ORDERS_KEY = "healthy_tie_orders_v1";
+    const CART_KEY = "healthy_tie_cart_v1";
 
-    const FLOW_DEFINITIONS = [
-      { no: 1, from: "Pelanggan", name: "Data pesanan", to: "P1", summary: "Produk (Helty Parfait, Banana Pudding Yogurt), jumlah, nama, kontak, metode serah, dan alamat bila diantar." },
-      { no: 2, from: "Kasir", name: "Input pesanan", to: "P1", summary: "Detail pesanan yang diinput di kasir." },
-      { no: 3, from: "P1", name: "Konfirmasi pesanan", to: "Pelanggan", summary: "ID pesanan, rincian produk, dan total tagihan." },
-      { no: 4, from: "P1", name: "Data pesanan baru", to: "DS1", summary: "ID pesanan, item, jumlah, pelanggan, dan status awal." },
-      { no: 5, from: "P1", name: "Permintaan verifikasi", to: "P2", summary: "ID pesanan dan total tagihan." },
-      { no: 6, from: "Pelanggan", name: "Bukti bayar", to: "P2", summary: "ID pesanan, nominal, dan metode pembayaran." },
-      { no: 7, from: "P2", name: "Data pembayaran", to: "Finance", summary: "Data pembayaran yang diperiksa Finance." },
-      { no: 8, from: "Finance", name: "Hasil verifikasi", to: "P2", summary: "Valid atau tidak valid serta alasannya." },
-      { no: 9, from: "P2", name: "Catatan pembayaran", to: "DS2", summary: "ID pembayaran, nilai, dan status verifikasi." },
-      { no: 10, from: "P2", name: "Status pembayaran", to: "DS1", summary: "Status pembayaran pada pesanan." },
-      { no: 11, from: "P2", name: "Catatan transaksi", to: "DS5", summary: "Nilai transaksi dan hasil verifikasi." },
-      { no: 12, from: "P2", name: "Pesanan terverifikasi", to: "P3", summary: "ID pesanan dan rincian produk yang sudah dibayar." },
-      { no: 13, from: "P2", name: "Info pembayaran", to: "Pelanggan", summary: "Pemberitahuan bahwa pembayaran tidak valid beserta alasannya." },
-      { no: 14, from: "DS3", name: "Data stok", to: "P3", summary: "Kode produk, nama produk, dan jumlah stok." },
-      { no: 15, from: "P3", name: "Daftar siapkan", to: "Dapur", summary: "Produk dan jumlah yang harus disiapkan." },
-      { no: 16, from: "Dapur", name: "Status stok", to: "P3", summary: "Tersedia atau tidak tersedia dan jumlah aktual." },
-      { no: 17, from: "P3", name: "Pembaruan stok", to: "DS3", summary: "Produk keluar dan saldo stok terbaru." },
-      { no: 18, from: "P3", name: "Status proses stok", to: "DS1", summary: "Status siap kemas atau kendala stok." },
-      { no: 19, from: "P3", name: "Pesanan siap kemas", to: "P4", summary: "Rincian produk yang sudah disiapkan." },
-      { no: 20, from: "P3", name: "Info stok kosong", to: "Kasir", summary: "ID pesanan dan produk yang stoknya tidak cukup." },
-      { no: 21, from: "P4", name: "Packing slip", to: "Packaging", summary: "ID pesanan dan daftar produk." },
-      { no: 22, from: "Packaging", name: "Status kemasan", to: "P4", summary: "Lolos pemeriksaan atau perlu re-pack." },
-      { no: 23, from: "P4", name: "Status pengemasan", to: "DS1", summary: "Siap diserahkan atau perlu pengemasan ulang." },
-      { no: 24, from: "P4", name: "Paket siap serah", to: "P5", summary: "ID pesanan, metode serah, dan data paket." },
-      { no: 25, from: "P5", name: "Data paket", to: "Kurir", summary: "ID pesanan, alamat tujuan, dan data paket." },
-      { no: 26, from: "Kurir", name: "Bukti serah terima", to: "P5", summary: "Waktu dan penerima pesanan." },
-      { no: 27, from: "P5", name: "Data serah terima", to: "DS4", summary: "Metode serah, kurir, bukti serah terima, dan status." },
-      { no: 28, from: "P5", name: "Status penyerahan", to: "DS1", summary: "Status penyerahan pada pesanan." },
-      { no: 29, from: "P5", name: "Status pesanan", to: "Pelanggan", summary: "Informasi bahwa pesanan sudah diserahkan atau siap diambil." }
+    const PRODUCTS = [
+      {
+        id: "PARFAIT",
+        code: "PRD-01",
+        name: "Helty Parfait",
+        price: 25000,
+        artClass: "art-parfait",
+        tag: "Best Seller",
+        desc: "Lapisan yogurt lembut dengan cita rasa segar dan tekstur ringan, disiapkan dingin untuk menjaga kualitas rasa."
+      },
+      {
+        id: "BANANA",
+        code: "PRD-02",
+        name: "Banana Pudding Yogurt",
+        price: 22000,
+        artClass: "art-banana",
+        tag: "Signature Yogurt",
+        desc: "Perpaduan puding pisang lembut dan yogurt creamy yang dikemas rapi agar aman saat diambil maupun diantar."
+      }
     ];
 
-    function nowLabel() {
-      const d = new Date();
-      return d.toLocaleString("id-ID", {
-        day: "2-digit", month: "short", year: "numeric",
-        hour: "2-digit", minute: "2-digit"
-      });
-    }
+    const STAGES = [
+      { code: "P1", label: "Pencatatan Pesanan" },
+      { code: "P2", label: "Verifikasi Pembayaran" },
+      { code: "P3", label: "Stok & Produksi" },
+      { code: "P4", label: "Pengemasan" },
+      { code: "P5", label: "Penyerahan Pesanan" }
+    ];
 
-    function formatRp(num) {
-      return "Rp" + Number(num || 0).toLocaleString("id-ID");
-    }
-
-    function createInitialState() {
-      const t = "14 Des 2026 06:30";
-      return {
-        orders: [
-          {
-            id: "HLT-001",
-            date: "14 Des 2026",
-            customerName: "Rina Wijaya",
-            contact: "0812-1111-2222",
-            qtyParfait: 2,
-            qtyBanana: 1,
-            deliveryMethod: "AMBIL DI TOKO",
-            address: "",
-            total: 2 * PRICES.PARFAIT + 1 * PRICES.BANANA,
-            status: "MENUNGGU PEMBAYARAN",
-            paymentStatus: "MENUNGGU",
-            paymentMethod: "QRIS",
-            paymentProof: "QRIS-REF-88412",
-            paymentNote: "",
-            kitchenDone: false,
-            packStatus: "BELUM DIKEMAS",
-            packNote: ""
-          },
-          {
-            id: "HLT-002",
-            date: "14 Des 2026",
-            customerName: "Budi Santoso",
-            contact: "0813-3333-4444",
-            qtyParfait: 1,
-            qtyBanana: 2,
-            deliveryMethod: "ANTAR",
-            address: "Jl. Meruya Ilir No. 45, Jakarta Barat",
-            total: 1 * PRICES.PARFAIT + 2 * PRICES.BANANA,
-            status: "DIPROSES",
-            paymentStatus: "VALID",
-            paymentMethod: "Transfer BCA",
-            paymentProof: "TRF-BCA-90211",
-            paymentNote: "Nominal sesuai",
-            kitchenDone: false,
-            packStatus: "BELUM DIKEMAS",
-            packNote: ""
-          },
-          {
-            id: "HLT-003",
-            date: "14 Des 2026",
-            customerName: "Sari Lestari",
-            contact: "0856-5555-6666",
-            qtyParfait: 2,
-            qtyBanana: 0,
-            deliveryMethod: "AMBIL DI TOKO",
-            address: "",
-            total: 2 * PRICES.PARFAIT,
-            status: "SIAP SERAH",
-            paymentStatus: "VALID",
-            paymentMethod: "Tunai Kasir",
-            paymentProof: "TUNAI-003",
-            paymentNote: "Terverifikasi",
-            kitchenDone: true,
-            packStatus: "LOLOS",
-            packNote: "Segel rapi, suhu terjaga"
-          },
-          {
-            id: "HLT-004",
-            date: "14 Des 2026",
-            customerName: "Dimas Aditya",
-            contact: "0878-7777-8888",
-            qtyParfait: 1,
-            qtyBanana: 1,
-            deliveryMethod: "ANTAR",
-            address: "Jl. Pasar Baru Raya No. 18, Jakarta Pusat",
-            total: PRICES.PARFAIT + PRICES.BANANA,
-            status: "SELESAI",
-            paymentStatus: "VALID",
-            paymentMethod: "GoPay",
-            paymentProof: "GP-77401",
-            paymentNote: "Lunas",
-            kitchenDone: true,
-            packStatus: "LOLOS",
-            packNote: "Lolos pemeriksaan"
-          },
-          {
-            id: "HLT-005",
-            date: "14 Des 2026",
-            customerName: "Maya Kusuma",
-            contact: "0821-9999-0000",
-            qtyParfait: 1,
-            qtyBanana: 0,
-            deliveryMethod: "AMBIL DI TOKO",
-            address: "",
-            total: PRICES.PARFAIT,
-            status: "DITUNDA",
-            paymentStatus: "GAGAL",
-            paymentMethod: "Transfer Mandiri",
-            paymentProof: "TRF-MND-1102",
-            paymentNote: "Nominal transfer kurang Rp5.000",
-            kitchenDone: false,
-            packStatus: "BELUM DIKEMAS",
-            packNote: ""
-          }
-        ],
-        payments: [
-          { payId: "PAY-001", orderId: "HLT-001", amount: 72000, method: "QRIS", proof: "QRIS-REF-88412", status: "MENUNGGU", note: "Menunggu pemeriksaan Finance" },
-          { payId: "PAY-002", orderId: "HLT-002", amount: 69000, method: "Transfer BCA", proof: "TRF-BCA-90211", status: "VALID", note: "Nominal sesuai" },
-          { payId: "PAY-003", orderId: "HLT-003", amount: 50000, method: "Tunai Kasir", proof: "TUNAI-003", status: "VALID", note: "Terverifikasi" },
-          { payId: "PAY-004", orderId: "HLT-004", amount: 47000, method: "GoPay", proof: "GP-77401", status: "VALID", note: "Lunas" },
-          { payId: "PAY-005", orderId: "HLT-005", amount: 25000, method: "Transfer Mandiri", proof: "TRF-MND-1102", status: "GAGAL", note: "Nominal transfer kurang Rp5.000" }
-        ],
-        stocks: {
-          PARFAIT: { code: "PRD-01", name: "Helty Parfait", initial: 25, out: 4, price: PRICES.PARFAIT },
-          BANANA: { code: "PRD-02", name: "Banana Pudding Yogurt", initial: 20, out: 3, price: PRICES.BANANA }
+    function defaultOrders() {
+      return [
+        {
+          id: "HLT-001",
+          customerName: "Rina Wijaya",
+          contact: "0812-1111-2222",
+          items: [{ id: "PARFAIT", name: "Helty Parfait", price: 25000, qty: 2 }],
+          method: "AMBIL DI TOKO",
+          address: "",
+          total: 50000,
+          status: "MENUNGGU PEMBAYARAN",
+          stage: 1,
+          note: "Menunggu pemeriksaan bukti pembayaran oleh Finance."
         },
-        handovers: [
-          {
-            orderId: "HLT-004",
-            method: "ANTAR",
-            handler: "Kurir Toko - Raka",
-            proof: "FOTO-SERAH-004 (Diterima Dimas)",
-            status: "SELESAI",
-            updatedAt: t
-          }
-        ],
-        finances: [
-          { trxId: "TRX-002", orderId: "HLT-002", amount: 69000, paymentStatus: "VALID", time: t },
-          { trxId: "TRX-003", orderId: "HLT-003", amount: 50000, paymentStatus: "VALID", time: t },
-          { trxId: "TRX-004", orderId: "HLT-004", amount: 47000, paymentStatus: "VALID", time: t },
-          { trxId: "TRX-005", orderId: "HLT-005", amount: 25000, paymentStatus: "GAGAL", time: t }
-        ],
-        flowActivity: {
-          1: { count: 5, lastTime: t, lastDetail: "Data pesanan awal HLT-001 s.d. HLT-005" },
-          2: { count: 5, lastTime: t, lastDetail: "Input pesanan di kasir" },
-          3: { count: 5, lastTime: t, lastDetail: "Konfirmasi ID pesanan & tagihan dikirim" },
-          4: { count: 5, lastTime: t, lastDetail: "5 pesanan tersimpan di DS1" },
-          5: { count: 5, lastTime: t, lastDetail: "Permintaan verifikasi diteruskan ke P2" },
-          6: { count: 5, lastTime: t, lastDetail: "Bukti bayar diterima P2" },
-          7: { count: 4, lastTime: t, lastDetail: "Data pembayaran diperiksa Finance" },
-          8: { count: 4, lastTime: t, lastDetail: "Hasil verifikasi (VALID / GAGAL) diterima P2" },
-          9: { count: 4, lastTime: t, lastDetail: "Catatan pembayaran tercatat di DS2" },
-          10: { count: 4, lastTime: t, lastDetail: "Status pembayaran diperbarui di DS1" },
-          11: { count: 4, lastTime: t, lastDetail: "Catatan transaksi tersimpan di DS5" },
-          12: { count: 3, lastTime: t, lastDetail: "HLT-002, HLT-003, HLT-004 terverifikasi ke P3" },
-          13: { count: 1, lastTime: t, lastDetail: "Info pembayaran gagal dikirim ke Maya (HLT-005)" },
-          14: { count: 3, lastTime: t, lastDetail: "Data stok dibaca dari DS3" },
-          15: { count: 3, lastTime: t, lastDetail: "Daftar siapkan dikirim ke Dapur" },
-          16: { count: 2, lastTime: t, lastDetail: "Status stok tersedia dikonfirmasi Dapur" },
-          17: { count: 2, lastTime: t, lastDetail: "Stok keluar tercatat di DS3 (Parfait 4, Banana 3)" },
-          18: { count: 2, lastTime: t, lastDetail: "Status proses stok diperbarui di DS1" },
-          19: { count: 2, lastTime: t, lastDetail: "HLT-003 & HLT-004 diteruskan ke P4" },
-          21: { count: 2, lastTime: t, lastDetail: "Packing slip dibuat untuk HLT-003 & HLT-004" },
-          22: { count: 2, lastTime: t, lastDetail: "Status kemasan LOLOS tercatat" },
-          23: { count: 2, lastTime: t, lastDetail: "Status pengemasan diperbarui di DS1" },
-          24: { count: 2, lastTime: t, lastDetail: "Paket siap serah diteruskan ke P5" },
-          25: { count: 1, lastTime: t, lastDetail: "Data paket HLT-004 dikirim ke Kurir" },
-          26: { count: 1, lastTime: t, lastDetail: "Bukti serah terima HLT-004 diterima P5" },
-          27: { count: 1, lastTime: t, lastDetail: "Data serah terima HLT-004 disimpan ke DS4" },
-          28: { count: 1, lastTime: t, lastDetail: "Status penyerahan HLT-004 diperbarui di DS1" },
-          29: { count: 1, lastTime: t, lastDetail: "Status SELESAI diinformasikan ke Dimas (HLT-004)" }
+        {
+          id: "HLT-002",
+          customerName: "Budi Santoso",
+          contact: "0813-3333-4444",
+          items: [
+            { id: "PARFAIT", name: "Helty Parfait", price: 25000, qty: 1 },
+            { id: "BANANA", name: "Banana Pudding Yogurt", price: 22000, qty: 2 }
+          ],
+          method: "ANTAR",
+          address: "Jl. Meruya Ilir No. 45, Jakarta Barat",
+          total: 69000,
+          status: "DIPROSES",
+          stage: 3,
+          note: "Pembayaran VALID. Dapur sedang menyiapkan produk."
         },
-        eventLog: [
-          { flowNo: 29, time: t, from: "P5", to: "Pelanggan", name: "Status pesanan", detail: "HLT-004 diserahkan ke Dimas Aditya (SELESAI)" }
-        ]
-      };
-    }
-
-    let state = loadState();
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          return JSON.parse(raw);
+        {
+          id: "HLT-003",
+          customerName: "Sari Lestari",
+          contact: "0856-5555-6666",
+          items: [{ id: "BANANA", name: "Banana Pudding Yogurt", price: 22000, qty: 2 }],
+          method: "AMBIL DI TOKO",
+          address: "",
+          total: 44000,
+          status: "SIAP SERAH",
+          stage: 4,
+          note: "Kemasan LOLOS pemeriksaan dan siap diambil di toko."
+        },
+        {
+          id: "HLT-004",
+          customerName: "Dimas Aditya",
+          contact: "0878-7777-8888",
+          items: [
+            { id: "PARFAIT", name: "Helty Parfait", price: 25000, qty: 1 },
+            { id: "BANANA", name: "Banana Pudding Yogurt", price: 22000, qty: 1 }
+          ],
+          method: "ANTAR",
+          address: "Jl. Pasar Baru Raya No. 18, Jakarta Pusat",
+          total: 47000,
+          status: "SELESAI",
+          stage: 5,
+          note: "Pesanan telah diserahkan dengan bukti serah terima tercatat."
         }
+      ];
+    }
+
+    function loadJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (raw) return JSON.parse(raw);
       } catch (e) {}
-      const init = createInitialState();
-      saveState(init);
-      return init;
+      localStorage.setItem(key, JSON.stringify(fallback));
+      return fallback;
     }
 
-    function saveState(nextState = state) {
-      state = nextState;
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    let orders = loadJson(ORDERS_KEY, defaultOrders());
+    let cart = loadJson(CART_KEY, {});
+
+    function saveOrders() {
+      localStorage.setItem(ORDERS_KEY, JSON.stringify(orders));
     }
 
-    function recordFlow(flowNo, detail) {
-      const def = FLOW_DEFINITIONS.find((f) => f.no === flowNo);
-      if (!def) return;
-      const t = nowLabel();
-      if (!state.flowActivity[flowNo]) {
-        state.flowActivity[flowNo] = { count: 0, lastTime: "-", lastDetail: "" };
+    function saveCart() {
+      localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    }
+
+    function rupiah(n) {
+      return "Rp" + Number(n || 0).toLocaleString("id-ID");
+    }
+
+    function renderMenu() {
+      const grid = document.getElementById("menuGrid");
+      grid.innerHTML = PRODUCTS.map((p) => {
+        const qty = cart[p.id] || 0;
+        return `
+          <article class="product-card">
+            <div class="product-art ${p.artClass}">
+              <div>
+                <span class="art-tag">${p.tag}</span>
+                <div class="mono" style="font-size:12px;color:var(--muted);">${p.code}</div>
+              </div>
+              <svg width="74" height="74" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                <rect x="16" y="22" width="48" height="44" rx="14" fill="#ffffff" stroke="#134e3a" stroke-width="3"/>
+                <path d="M20 38 H60" stroke="#d48b28" stroke-width="5" stroke-linecap="round"/>
+                <path d="M22 50 H58" stroke="#1c6b50" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+                <circle cx="40" cy="18" r="7" fill="#d48b28"/>
+              </svg>
+            </div>
+            <div class="product-body">
+              <div class="product-top">
+                <h3 class="product-title">${p.name}</h3>
+                <div class="product-price">${rupiah(p.price)}</div>
+              </div>
+              <p class="product-desc">${p.desc}</p>
+              <div class="product-foot">
+                <span style="font-size:12.5px;color:var(--muted);">
+                  ${qty > 0 ? `Di keranjang: <strong>${qty}</strong>` : "Siap dipesan hari ini"}
+                </span>
+                <button class="btn btn-primary btn-sm" onclick="addToCart('${p.id}')">
+                  + Tambah ke Keranjang
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    window.addToCart = function (productId) {
+      cart[productId] = (cart[productId] || 0) + 1;
+      saveCart();
+      renderMenu();
+      renderCart();
+      openCart();
+    };
+
+    window.changeCartQty = function (productId, delta) {
+      const next = (cart[productId] || 0) + delta;
+      if (next <= 0) delete cart[productId];
+      else cart[productId] = next;
+      saveCart();
+      renderMenu();
+      renderCart();
+    };
+
+    function renderCart() {
+      const entries = PRODUCTS.filter((p) => (cart[p.id] || 0) > 0).map((p) => ({
+        ...p,
+        qty: cart[p.id]
+      }));
+      const totalCount = entries.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = entries.reduce((sum, item) => sum + item.qty * item.price, 0);
+
+      document.getElementById("cartBadge").textContent = String(totalCount);
+      document.getElementById("cartTotalText").textContent = rupiah(totalPrice);
+
+      const container = document.getElementById("cartItemsContainer");
+      if (!entries.length) {
+        container.innerHTML = `<p style="font-size:13.5px;color:var(--muted);padding:8px 0;">Keranjang masih kosong. Tambahkan Helty Parfait atau Banana Pudding Yogurt dari daftar menu.</p>`;
+        return;
       }
-      state.flowActivity[flowNo].count += 1;
-      state.flowActivity[flowNo].lastTime = t;
-      state.flowActivity[flowNo].lastDetail = detail;
 
-      state.eventLog.unshift({
-        flowNo,
-        time: t,
-        from: def.from,
-        to: def.to,
-        name: def.name,
-        detail
-      });
-      if (state.eventLog.length > 60) {
-        state.eventLog.length = 60;
+      container.innerHTML = entries.map((item) => `
+        <div class="cart-item">
+          <div>
+            <div style="font-weight:700;font-size:14px;">${item.name}</div>
+            <div style="font-size:12.5px;color:var(--muted);">${rupiah(item.price)} × ${item.qty} = <strong>${rupiah(item.price * item.qty)}</strong></div>
+          </div>
+          <div class="qty-ctrl">
+            <button type="button" class="btn btn-sm" onclick="changeCartQty('${item.id}', -1)">−</button>
+            <strong style="min-width:20px;text-align:center;">${item.qty}</strong>
+            <button type="button" class="btn btn-sm" onclick="changeCartQty('${item.id}', 1)">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderTrack(orderIdRaw) {
+      const id = (orderIdRaw || "").trim().toUpperCase();
+      const box = document.getElementById("trackResult");
+      if (!id) {
+        box.innerHTML = `<p style="font-size:13.5px;color:var(--muted);">Silakan masukkan ID pesanan seperti <span class="mono">HLT-001</span> untuk memeriksa status.</p>`;
+        return;
       }
-    }
 
-    function showToast(msg, isError = false) {
-      const box = document.getElementById("toastBox");
-      const el = document.createElement("div");
-      el.className = "toast" + (isError ? " error" : "");
-      el.textContent = msg;
-      box.appendChild(el);
-      setTimeout(() => {
-        el.remove();
-      }, 3400);
-    }
+      const found = orders.find((o) => o.id.toUpperCase() === id);
+      if (!found) {
+        box.innerHTML = `<div class="alert-err" style="display:block;">Pesanan dengan ID <strong class="mono">${id}</strong> tidak ditemukan.</div>`;
+        return;
+      }
 
-    function statusBadge(status) {
-      const map = {
-        "MENUNGGU PEMBAYARAN": "b-wait",
-        "DIPROSES": "b-proc",
-        "SIAP SERAH": "b-ready",
-        "DISERAHKAN": "b-done",
-        "SELESAI": "b-done",
-        "DITUNDA": "b-hold",
-        "DIBATALKAN": "b-cancel",
-        "RE-PACK": "b-repack",
-        "LOLOS": "b-ready",
-        "VALID": "b-ready",
-        "GAGAL": "b-cancel",
-        "MENUNGGU": "b-wait"
-      };
-      return `<span class="badge ${map[status] || "b-proc"}">${status}</span>`;
-    }
+      const itemSummary = found.items.map((i) => `${i.qty}× ${i.name}`).join(", ");
+      const pillClass = found.stage >= 4 ? "status-pill" : "status-pill warn";
 
-    function itemsText(order) {
-      const parts = [];
-      if (order.qtyParfait > 0) parts.push(`${order.qtyParfait}x Helty Parfait`);
-      if (order.qtyBanana > 0) parts.push(`${order.qtyBanana}x Banana Pudding Yogurt`);
-      return parts.join(", ");
-    }
-
-    function remainingStock(key) {
-      const s = state.stocks[key];
-      return Math.max(0, s.initial - s.out);
-    }
-
-    function switchTab(tabName) {
-      document.querySelectorAll(".nav-tab").forEach((b) => {
-        b.classList.toggle("active", b.dataset.tab === tabName);
-      });
-      document.querySelectorAll(".view-section").forEach((sec) => {
-        sec.classList.toggle("active", sec.id === "tab-" + tabName);
-      });
-      renderAll();
-    }
-
-    function renderAll() {
-      renderDashboard();
-      renderP2();
-      renderP3();
-      renderP4();
-      renderP5();
-      renderDataStores();
-      renderFlows();
-    }
-
-    function renderDashboard() {
-      const totalOrders = state.orders.length;
-      const activeOrders = state.orders.filter((o) => !["SELESAI", "DIBATALKAN"].includes(o.status)).length;
-      const validRevenue = state.orders
-        .filter((o) => o.paymentStatus === "VALID")
-        .reduce((acc, o) => acc + o.total, 0);
-      const triggeredFlows = Object.values(state.flowActivity).filter((x) => x && x.count > 0).length;
-
-      document.getElementById("kpiGrid").innerHTML = `
-        <div class="kpi-card">
-          <div class="kpi-label">Total Pesanan (DS1)</div>
-          <div class="kpi-value">${totalOrders}</div>
-          <div class="kpi-sub">${activeOrders} pesanan masih berjalan</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Nilai Pesanan Terverifikasi</div>
-          <div class="kpi-value">${formatRp(validRevenue)}</div>
-          <div class="kpi-sub">Tercatat pada DS2 &amp; DS5</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Sisa Stok Produk (DS3)</div>
-          <div class="kpi-value">${remainingStock("PARFAIT")} / ${remainingStock("BANANA")}</div>
-          <div class="kpi-sub">Helty Parfait / Banana Pudding Yogurt</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Cakupan Aliran DFD</div>
-          <div class="kpi-value">${triggeredFlows} / 29</div>
-          <div class="kpi-sub">Aliran data aktif pada simulasi</div>
+      box.innerHTML = `
+        <div style="border-top:1px solid var(--border);padding-top:16px;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;">
+            <div>
+              <span class="mono" style="font-weight:800;font-size:16px;color:var(--emerald);">${found.id}</span>
+              · <strong>${found.customerName}</strong> (${found.contact})
+            </div>
+            <span class="${pillClass}">${found.status}</span>
+          </div>
+          <p style="font-size:13.5px;color:var(--muted);">
+            <strong>Produk:</strong> ${itemSummary} · <strong>Total:</strong> ${rupiah(found.total)} · <strong>Metode:</strong> ${found.method}${found.address ? " (" + found.address + ")" : ""}
+          </p>
+          <div class="steps-row">
+            ${STAGES.map((st, idx) => {
+              const stepNum = idx + 1;
+              const cls = stepNum < found.stage ? "done" : stepNum === found.stage ? "current" : "";
+              return `
+                <div class="step-box ${cls}">
+                  <div class="step-code">${st.code}</div>
+                  <div class="step-name">${st.label}</div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+          <p style="font-size:13px;color:var(--text);"><strong>Keterangan:</strong> ${found.note}</p>
         </div>
       `;
-
-      const q = (document.getElementById("dashSearch").value || "").toLowerCase().trim();
-      const sf = document.getElementById("dashStatusFilter").value;
-      const filtered = state.orders.filter((o) => {
-        const matchStatus = sf === "ALL" || o.status === sf;
-        const matchQ =
-          !q ||
-          o.id.toLowerCase().includes(q) ||
-          o.customerName.toLowerCase().includes(q) ||
-          o.status.toLowerCase().includes(q);
-        return matchStatus && matchQ;
-      });
-
-      document.getElementById("dashOrdersBody").innerHTML = filtered.length
-        ? filtered
-            .map(
-              (o) => `
-          <tr>
-            <td class="mono"><strong>${o.id}</strong></td>
-            <td>${o.date}</td>
-            <td><strong>${o.customerName}</strong><br><span class="muted">${o.contact}</span></td>
-            <td>${itemsText(o)}</td>
-            <td><strong>${formatRp(o.total)}</strong></td>
-            <td>${o.deliveryMethod}${o.address ? `<br><span class="muted">${o.address}</span>` : ""}</td>
-            <td>${statusBadge(o.status)}</td>
-            <td>${statusBadge(o.paymentStatus)}</td>
-            <td>${statusBadge(o.packStatus)}</td>
-          </tr>
-        `
-            )
-            .join("")
-        : `<tr><td colspan="9" class="muted" style="text-align:center;padding:18px;">Tidak ada pesanan yang sesuai filter.</td></tr>`;
-
-      document.getElementById("dashRecentFlowsBody").innerHTML = state.eventLog
-        .slice(0, 8)
-        .map(
-          (ev) => `
-        <tr>
-          <td class="mono"><strong>#${ev.flowNo}</strong></td>
-          <td class="muted">${ev.time}</td>
-          <td><span class="mono">${ev.from} → ${ev.to}</span></td>
-          <td><strong>${ev.name}</strong></td>
-          <td>${ev.detail}</td>
-        </tr>
-      `
-        )
-        .join("");
     }
 
-    // P1 logic
-    function updateP1Total() {
-      const qp = Math.max(0, parseInt(document.getElementById("p1QtyParfait").value || "0", 10));
-      const qb = Math.max(0, parseInt(document.getElementById("p1QtyBanana").value || "0", 10));
-      const total = qp * PRICES.PARFAIT + qb * PRICES.BANANA;
-      document.getElementById("p1EstimatedTotal").textContent = formatRp(total);
-    }
+    const backdrop = document.getElementById("cartBackdrop");
+    function openCart() { backdrop.classList.add("open"); }
+    function closeCart() { backdrop.classList.remove("open"); }
 
-    function toggleP1Address() {
-      const method = document.getElementById("p1DeliveryMethod").value;
-      const addrInput = document.getElementById("p1Address");
-      addrInput.placeholder =
-        method === "ANTAR"
-          ? "Wajib diisi untuk pengiriman kurir..."
-          : "Opsional (tidak wajib untuk AMBIL DI TOKO)";
-    }
+    document.getElementById("btnOpenCart").addEventListener("click", openCart);
+    document.getElementById("btnCloseCart").addEventListener("click", closeCart);
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) closeCart();
+    });
 
-    document.getElementById("p1QtyParfait").addEventListener("input", updateP1Total);
-    document.getElementById("p1QtyBanana").addEventListener("input", updateP1Total);
-    document.getElementById("p1DeliveryMethod").addEventListener("change", toggleP1Address);
+    document.getElementById("deliveryMethod").addEventListener("change", function () {
+      document.getElementById("addressWrap").style.display = this.value === "ANTAR" ? "flex" : "none";
+    });
 
-    document.getElementById("formP1").addEventListener("submit", function (e) {
+    document.getElementById("checkoutForm").addEventListener("submit", function (e) {
       e.preventDefault();
-      const customerName = document.getElementById("p1CustomerName").value.trim();
-      const contact = document.getElementById("p1Contact").value.trim();
-      const qtyParfait = Math.max(0, parseInt(document.getElementById("p1QtyParfait").value || "0", 10));
-      const qtyBanana = Math.max(0, parseInt(document.getElementById("p1QtyBanana").value || "0", 10));
-      const deliveryMethod = document.getElementById("p1DeliveryMethod").value;
-      const address = document.getElementById("p1Address").value.trim();
-      const cashier = document.getElementById("p1CashierName").value.trim() || "Kasir";
+      const errBox = document.getElementById("checkoutError");
+      const okBox = document.getElementById("checkoutSuccess");
+      errBox.style.display = "none";
+      okBox.innerHTML = "";
 
+      const items = PRODUCTS.filter((p) => (cart[p.id] || 0) > 0).map((p) => ({
+        id: p.id,
+        name: p.name,
+        price: p.price,
+        qty: cart[p.id]
+      }));
+
+      const customerName = document.getElementById("custName").value.trim();
+      const contact = document.getElementById("custContact").value.trim();
+      const method = document.getElementById("deliveryMethod").value;
+      const address = document.getElementById("custAddress").value.trim();
+
+      if (!items.length) {
+        errBox.textContent = "Tambahkan minimal 1 produk (jumlah > 0) ke keranjang terlebih dahulu.";
+        errBox.style.display = "block";
+        return;
+      }
       if (!customerName || !contact) {
-        showToast("Nama pelanggan dan kontak wajib diisi.", true);
+        errBox.textContent = "Nama pelanggan dan kontak wajib diisi lengkap.";
+        errBox.style.display = "block";
         return;
       }
-      if (qtyParfait + qtyBanana <= 0) {
-        showToast("Jumlah produk harus lebih dari 0.", true);
-        return;
-      }
-      if (deliveryMethod === "ANTAR" && !address) {
-        showToast("Alamat wajib diisi bila metode serah ANTAR.", true);
+      if (method === "ANTAR" && !address) {
+        errBox.textContent = "Alamat pengiriman wajib diisi bila metode serah ANTAR.";
+        errBox.style.display = "block";
         return;
       }
 
-      const num = state.orders.length + 1;
-      const orderId = "HLT-" + String(num).padStart(3, "0");
-      const payId = "PAY-" + String(num).padStart(3, "0");
-      const total = qtyParfait * PRICES.PARFAIT + qtyBanana * PRICES.BANANA;
-      const dateStr = new Date().toLocaleDateString("id-ID", {
-        day: "2-digit", month: "short", year: "numeric"
-      });
+      const nextNum = orders.length + 1;
+      const newId = "HLT-" + String(nextNum).padStart(3, "0");
+      const total = items.reduce((s, i) => s + i.price * i.qty, 0);
 
-      const newOrder = {
-        id: orderId,
-        date: dateStr,
+      orders.unshift({
+        id: newId,
         customerName,
         contact,
-        qtyParfait,
-        qtyBanana,
-        deliveryMethod,
-        address: deliveryMethod === "ANTAR" ? address : "-",
+        items,
+        method,
+        address: method === "ANTAR" ? address : "",
         total,
         status: "MENUNGGU PEMBAYARAN",
-        paymentStatus: "MENUNGGU",
-        paymentMethod: "Menunggu Bukti",
-        paymentProof: "-",
-        paymentNote: "",
-        kitchenDone: false,
-        packStatus: "BELUM DIKEMAS",
-        packNote: ""
-      };
-
-      state.orders.unshift(newOrder);
-      state.payments.unshift({
-        payId,
-        orderId,
-        amount: total,
-        method: "Menunggu Bukti",
-        proof: "-",
-        status: "MENUNGGU",
-        note: "Menunggu verifikasi Finance"
+        stage: 1,
+        note: "Pesanan tercatat di P1 dan diteruskan ke P2 untuk verifikasi pembayaran."
       });
+      saveOrders();
 
-      recordFlow(1, `Pelanggan ${customerName} mengirim pesanan ${orderId}`);
-      recordFlow(2, `${cashier} menginput ${orderId} (${itemsText(newOrder)})`);
-      recordFlow(3, `Konfirmasi ${orderId} total ${formatRp(total)} dikirim ke ${customerName}`);
-      recordFlow(4, `Pesanan baru ${orderId} disimpan ke DS1 (MENUNGGU PEMBAYARAN)`);
-      recordFlow(5, `Permintaan verifikasi ${orderId} (${formatRp(total)}) dikirim ke P2`);
-
-      saveState();
-      renderAll();
-
-      document.getElementById("p1LastConfirmation").innerHTML = `
-        <div class="alert-box alert-info">
-          <strong>Pesanan Tercatat!</strong> ID Pesanan: <span class="mono"><strong>${orderId}</strong></span>
-        </div>
-        <p><strong>Pelanggan:</strong> ${customerName} (${contact})</p>
-        <p><strong>Rincian Produk:</strong> ${itemsText(newOrder)}</p>
-        <p><strong>Metode Serah:</strong> ${deliveryMethod}${deliveryMethod === "ANTAR" ? " — " + address : ""}</p>
-        <p><strong>Total Tagihan:</strong> <strong>${formatRp(total)}</strong></p>
-        <p style="margin-top:8px;"><strong>Status Awal:</strong> ${statusBadge("MENUNGGU PEMBAYARAN")}</p>
-      `;
+      cart = {};
+      saveCart();
+      renderMenu();
+      renderCart();
 
       this.reset();
-      document.getElementById("p1QtyParfait").value = "1";
-      document.getElementById("p1QtyBanana").value = "0";
-      document.getElementById("p1CashierName").value = cashier;
-      updateP1Total();
-      toggleP1Address();
-      showToast(`Pesanan ${orderId} berhasil dicatat dan diteruskan ke P2.`);
+      document.getElementById("addressWrap").style.display = "none";
+      okBox.innerHTML = `
+        <div class="alert-ok">
+          <strong>Pesanan berhasil dibuat!</strong><br>
+          ID Pesanan: <span class="mono"><strong>${newId}</strong></span> · Total: <strong>${rupiah(total)}</strong><br>
+          Status saat ini: <strong>MENUNGGU PEMBAYARAN</strong>.
+        </div>
+      `;
+
+      document.getElementById("trackInput").value = newId;
+      renderTrack(newId);
     });
 
-    // P2 logic
-    function renderP2() {
-      document.getElementById("p2VerifyBody").innerHTML = state.orders
-        .map((o) => {
-          const pay = state.payments.find((p) => p.orderId === o.id) || {};
-          return `
-          <tr>
-            <td class="mono"><strong>${o.id}</strong></td>
-            <td><strong>${o.customerName}</strong><br><span class="muted">${itemsText(o)}</span></td>
-            <td><strong>${formatRp(o.total)}</strong></td>
-            <td>
-              <input type="text" id="p2Method-${o.id}" value="${pay.method || "QRIS"}" placeholder="Metode bayar" style="margin-bottom:5px;" />
-              <input type="text" id="p2Proof-${o.id}" value="${pay.proof && pay.proof !== "-" ? pay.proof : ""}" placeholder="No. bukti / referensi" />
-            </td>
-            <td>${statusBadge(o.paymentStatus)}<br><span class="muted">${o.status}</span></td>
-            <td>
-              <select id="p2Decision-${o.id}" style="margin-bottom:5px;">
-                <option value="VALID" ${o.paymentStatus === "VALID" ? "selected" : ""}>VALID</option>
-                <option value="GAGAL" ${o.paymentStatus === "GAGAL" ? "selected" : ""}>GAGAL</option>
-              </select>
-              <input type="text" id="p2Note-${o.id}" value="${o.paymentNote || ""}" placeholder="Catatan / alasan jika GAGAL" />
-            </td>
-            <td>
-              <button class="btn btn-primary btn-sm" onclick="submitPaymentVerify('${o.id}')">Simpan Verifikasi</button>
-            </td>
-          </tr>
-        `;
-        })
-        .join("");
-    }
+    document.getElementById("btnTrackOrder").addEventListener("click", () => {
+      renderTrack(document.getElementById("trackInput").value);
+    });
 
-    window.submitPaymentVerify = function (orderId) {
-      const order = state.orders.find((o) => o.id === orderId);
-      if (!order) return;
-      const method = document.getElementById(`p2Method-${orderId}`).value.trim() || "Transfer";
-      const proof = document.getElementById(`p2Proof-${orderId}`).value.trim() || "BUKTI-MANUAL";
-      const decision = document.getElementById(`p2Decision-${orderId}`).value;
-      const note = document.getElementById(`p2Note-${orderId}`).value.trim();
-
-      if (decision === "GAGAL" && !note) {
-        showToast("Alasan pembayaran tidak valid wajib diisi jika status GAGAL.", true);
-        return;
-      }
-
-      order.paymentMethod = method;
-      order.paymentProof = proof;
-      order.paymentStatus = decision;
-      order.paymentNote = note || (decision === "VALID" ? "Pembayaran valid" : "Tidak valid");
-
-      let pay = state.payments.find((p) => p.orderId === orderId);
-      if (!pay) {
-        pay = { payId: "PAY-" + orderId.split("-")[1], orderId, amount: order.total };
-        state.payments.unshift(pay);
-      }
-      pay.method = method;
-      pay.proof = proof;
-      pay.status = decision;
-      pay.note = order.paymentNote;
-
-      const trxId = "TRX-" + orderId.split("-")[1];
-      const existingTrx = state.finances.find((f) => f.orderId === orderId);
-      if (existingTrx) {
-        existingTrx.amount = order.total;
-        existingTrx.paymentStatus = decision;
-        existingTrx.time = nowLabel();
-      } else {
-        state.finances.unshift({
-          trxId,
-          orderId,
-          amount: order.total,
-          paymentStatus: decision,
-          time: nowLabel()
-        });
-      }
-
-      recordFlow(6, `Bukti bayar ${proof} (${method}) diterima untuk ${orderId}`);
-      recordFlow(7, `Data pembayaran ${orderId} diperiksa oleh Finance`);
-      recordFlow(8, `Hasil verifikasi ${orderId}: ${decision} (${order.paymentNote})`);
-      recordFlow(9, `Catatan pembayaran ${pay.payId} disimpan ke DS2`);
-      recordFlow(10, `Status pembayaran ${orderId} diperbarui di DS1 menjadi ${decision}`);
-      recordFlow(11, `Catatan transaksi ${trxId} (${formatRp(order.total)}) dicatat di DS5`);
-
-      if (decision === "VALID") {
-        if (order.status === "MENUNGGU PEMBAYARAN" || order.status === "DITUNDA") {
-          order.status = "DIPROSES";
-        }
-        recordFlow(12, `Pesanan terverifikasi ${orderId} diteruskan ke P3`);
-        showToast(`Pembayaran ${orderId} VALID. Pesanan masuk ke antrean Dapur (P3).`);
-      } else {
-        order.status = "DITUNDA";
-        recordFlow(13, `Info pembayaran GAGAL (${order.paymentNote}) dikirim ke ${order.customerName}`);
-        showToast(`Pembayaran ${orderId} GAGAL. Status pesanan diubah menjadi DITUNDA.`, true);
-      }
-
-      saveState();
-      renderAll();
-    };
-
-    // P3 logic
-    function renderP3() {
-      const pRem = remainingStock("PARFAIT");
-      const bRem = remainingStock("BANANA");
-
-      document.getElementById("p3StockBody").innerHTML = ["PARFAIT", "BANANA"]
-        .map((key) => {
-          const s = state.stocks[key];
-          const rem = Math.max(0, s.initial - s.out);
-          return `
-          <tr>
-            <td class="mono"><strong>${s.code}</strong></td>
-            <td><strong>${s.name}</strong></td>
-            <td>${s.initial}</td>
-            <td>${s.out}</td>
-            <td><strong>${rem}</strong></td>
-            <td>
-              <div class="flex-gap">
-                <input type="number" id="addStock-${key}" min="1" value="10" style="width:72px" />
-                <button class="btn btn-sm" onclick="addInitialStock('${key}')">+ Stok</button>
-              </div>
-            </td>
-          </tr>
-        `;
-        })
-        .join("");
-
-      const queue = state.orders.filter(
-        (o) => o.paymentStatus === "VALID" && !["SELESAI", "DIBATALKAN"].includes(o.status)
-      );
-
-      if (!queue.length) {
-        document.getElementById("p3QueueContainer").innerHTML = `<p class="muted">Tidak ada pesanan terverifikasi yang menunggu diproses Dapur.</p>`;
-        return;
-      }
-
-      document.getElementById("p3QueueContainer").innerHTML = queue
-        .map((o) => {
-          const enoughP = pRem >= o.qtyParfait;
-          const enoughB = bRem >= o.qtyBanana;
-          const enoughAll = enoughP && enoughB;
-          return `
-          <div style="border:1px solid var(--border); border-radius:10px; padding:12px; margin-bottom:10px; background:var(--surface-alt);">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
-              <div><span class="mono"><strong>${o.id}</strong></span> · <strong>${o.customerName}</strong></div>
-              ${statusBadge(o.status)}
-            </div>
-            <p style="font-size:13px; margin-bottom:8px;">
-              <strong>Daftar Siapkan (Aliran 15):</strong> ${itemsText(o)}<br>
-              <span class="muted">Ketersediaan DS3: Parfait sisa ${pRem} (butuh ${o.qtyParfait}) · Banana sisa ${bRem} (butuh ${o.qtyBanana})</span>
-            </p>
-            <div class="flex-gap">
-              <button class="btn btn-primary btn-sm" onclick="confirmKitchenReady('${o.id}')" ${o.kitchenDone ? "disabled" : ""}>
-                ${o.kitchenDone ? "Sudah Disiapkan (Siap Kemas)" : "Konfirmasi Stok & Siapkan Produk"}
-              </button>
-              <button class="btn btn-danger btn-sm" onclick="handleOutOfStock('${o.id}', 'DITUNDA')">Stok Kurang → DITUNDA</button>
-              <button class="btn btn-danger btn-sm" onclick="handleOutOfStock('${o.id}', 'DIBATALKAN')">Stok Kurang → DIBATALKAN</button>
-              ${!enoughAll ? `<span class="badge b-cancel">Stok Tidak Cukup</span>` : ""}
-            </div>
-          </div>
-        `;
-        })
-        .join("");
-    }
-
-    window.addInitialStock = function (key) {
-      const val = parseInt(document.getElementById(`addStock-${key}`).value || "0", 10);
-      if (val <= 0) {
-        showToast("Jumlah penambahan stok harus lebih dari 0.", true);
-        return;
-      }
-      state.stocks[key].initial += val;
-      recordFlow(14, `Data stok ${state.stocks[key].name} diperbarui (+${val} unit awal) di DS3`);
-      saveState();
-      renderAll();
-      showToast(`Stok awal ${state.stocks[key].name} bertambah ${val} unit.`);
-    };
-
-    window.confirmKitchenReady = function (orderId) {
-      const order = state.orders.find((o) => o.id === orderId);
-      if (!order) return;
-      const pRem = remainingStock("PARFAIT");
-      const bRem = remainingStock("BANANA");
-
-      if (pRem < order.qtyParfait || bRem < order.qtyBanana) {
-        showToast("Stok produk tidak cukup untuk memenuhi pesanan ini.", true);
-        return;
-      }
-
-      recordFlow(14, `Data stok dibaca dari DS3 untuk ${orderId}`);
-      recordFlow(15, `Daftar siapkan (${itemsText(order)}) dikirim ke Dapur untuk ${orderId}`);
-      recordFlow(16, `Dapur mengonfirmasi stok tersedia untuk ${orderId}`);
-
-      state.stocks.PARFAIT.out += order.qtyParfait;
-      state.stocks.BANANA.out += order.qtyBanana;
-      order.kitchenDone = true;
-      order.status = "SIAP SERAH";
-
-      recordFlow(17, `Pembaruan stok DS3: keluar ${order.qtyParfait} Parfait, ${order.qtyBanana} Banana`);
-      recordFlow(18, `Status proses stok ${orderId} diperbarui di DS1 (SIAP SERAH)`);
-      recordFlow(19, `Pesanan siap kemas ${orderId} diteruskan ke P4`);
-
-      saveState();
-      renderAll();
-      showToast(`Produk ${orderId} dikonfirmasi siap & stok DS3 diperbarui.`);
-    };
-
-    window.handleOutOfStock = function (orderId, targetStatus) {
-      const order = state.orders.find((o) => o.id === orderId);
-      if (!order) return;
-      order.status = targetStatus;
-      order.kitchenDone = false;
-
-      recordFlow(14, `Data stok dibaca dari DS3 untuk ${orderId}`);
-      recordFlow(16, `Dapur melaporkan stok tidak tersedia untuk ${orderId}`);
-      recordFlow(18, `Status proses stok ${orderId} diubah menjadi ${targetStatus} di DS1`);
-      recordFlow(20, `Info stok kosong untuk ${orderId} dikirim ke Kasir`);
-
-      saveState();
-      renderAll();
-      showToast(`Status ${orderId} diubah menjadi ${targetStatus}; info stok kosong dikirim ke Kasir.`, true);
-    };
-
-    // P4 logic
-    function renderP4() {
-      const candidates = state.orders.filter(
-        (o) => o.kitchenDone || ["SIAP SERAH", "DISERAHKAN", "SELESAI"].includes(o.status)
-      );
-      if (!candidates.length) {
-        document.getElementById("p4PackBody").innerHTML = `<tr><td colspan="5" class="muted" style="text-align:center;padding:18px;">Belum ada pesanan yang siap dikemas di P4.</td></tr>`;
-        return;
-      }
-
-      document.getElementById("p4PackBody").innerHTML = candidates
-        .map(
-          (o) => `
-        <tr>
-          <td class="mono"><strong>${o.id}</strong></td>
-          <td>
-            <strong>Packing Slip #${o.id}</strong><br>
-            ${itemsText(o)} (${o.customerName})
-          </td>
-          <td>${o.deliveryMethod}</td>
-          <td>${statusBadge(o.packStatus)}<br><span class="muted">Pesanan: ${o.status}</span></td>
-          <td>
-            <div class="flex-gap" style="margin-bottom:6px;">
-              <select id="p4Result-${o.id}" style="width:140px;">
-                <option value="LOLOS" ${o.packStatus === "LOLOS" ? "selected" : ""}>LOLOS</option>
-                <option value="RE-PACK" ${o.packStatus === "RE-PACK" ? "selected" : ""}>RE-PACK</option>
-              </select>
-              <input type="text" id="p4Note-${o.id}" value="${o.packNote || ""}" placeholder="Catatan kemasan / alasan re-pack" style="flex:1; min-width:160px;" />
-              <button class="btn btn-primary btn-sm" onclick="submitPackaging('${o.id}')">Simpan Hasil</button>
-            </div>
-          </td>
-        </tr>
-      `
-        )
-        .join("");
-    }
-
-    window.submitPackaging = function (orderId) {
-      const order = state.orders.find((o) => o.id === orderId);
-      if (!order) return;
-      const res = document.getElementById(`p4Result-${orderId}`).value;
-      const note = document.getElementById(`p4Note-${orderId}`).value.trim();
-
-      order.packStatus = res;
-      order.packNote = note || (res === "LOLOS" ? "Kemasan rapi & sesuai standar" : "Kemasan ulang diperlukan");
-
-      recordFlow(21, `Packing slip ${orderId} (${itemsText(order)}) dikirim ke Packaging`);
-      recordFlow(22, `Status kemasan ${orderId}: ${res} (${order.packNote})`);
-
-      if (res === "LOLOS") {
-        if (!["DISERAHKAN", "SELESAI"].includes(order.status)) {
-          order.status = "SIAP SERAH";
-        }
-        recordFlow(23, `Status pengemasan ${orderId} di DS1: siap diserahkan`);
-        recordFlow(24, `Paket siap serah ${orderId} (${order.deliveryMethod}) diteruskan ke P5`);
-        showToast(`Kemasan ${orderId} LOLOS dan diteruskan ke P5.`);
-      } else {
-        order.status = "DIPROSES";
-        recordFlow(23, `Status pengemasan ${orderId} di DS1: perlu pengemasan ulang (RE-PACK)`);
-        showToast(`Kemasan ${orderId} ditandai RE-PACK untuk dikemas ulang.`, true);
-      }
-
-      saveState();
-      renderAll();
-    };
-
-    // P5 logic
-    function renderP5() {
-      const list = state.orders.filter(
-        (o) => o.packStatus === "LOLOS" || ["SIAP SERAH", "DISERAHKAN", "SELESAI"].includes(o.status)
-      );
-      if (!list.length) {
-        document.getElementById("p5HandoverBody").innerHTML = `<tr><td colspan="5" class="muted" style="text-align:center;padding:18px;">Belum ada paket siap diserahkan di P5.</td></tr>`;
-        return;
-      }
-
-      document.getElementById("p5HandoverBody").innerHTML = list
-        .map((o) => {
-          const existing = state.handovers.find((h) => h.orderId === o.id) || {};
-          const canHandover = o.packStatus === "LOLOS";
-          return `
-          <tr>
-            <td class="mono"><strong>${o.id}</strong></td>
-            <td>
-              <strong>${o.customerName}</strong> (${o.contact})<br>
-              <span class="muted">${o.deliveryMethod === "ANTAR" ? "Alamat: " + o.address : "Ambil langsung di toko"}</span>
-            </td>
-            <td><strong>${o.deliveryMethod}</strong></td>
-            <td>${statusBadge(o.status)}<br><span class="muted">Kemasan: ${o.packStatus}</span></td>
-            <td>
-              ${
-                !canHandover
-                  ? `<span class="muted">Menunggu kemasan LOLOS di P4 sebelum diserahkan.</span>`
-                  : `
-                <div class="flex-gap" style="margin-bottom:6px;">
-                  <input type="text" id="p5Handler-${o.id}" value="${existing.handler || (o.deliveryMethod === "ANTAR" ? "Kurir Toko" : o.customerName)}" placeholder="Nama kurir / penerima" style="width:165px;" />
-                  <input type="text" id="p5Proof-${o.id}" value="${existing.proof || ""}" placeholder="Bukti serah terima (foto/TTD/kode)" style="flex:1; min-width:170px;" />
-                  <select id="p5Final-${o.id}" style="width:130px;">
-                    <option value="DISERAHKAN" ${o.status === "DISERAHKAN" ? "selected" : ""}>DISERAHKAN</option>
-                    <option value="SELESAI" ${o.status === "SELESAI" ? "selected" : ""}>SELESAI</option>
-                  </select>
-                  <button class="btn btn-primary btn-sm" onclick="submitHandover('${o.id}')">Catat Serah Terima</button>
-                </div>
-              `
-              }
-            </td>
-          </tr>
-        `;
-        })
-        .join("");
-    }
-
-    window.submitHandover = function (orderId) {
-      const order = state.orders.find((o) => o.id === orderId);
-      if (!order) return;
-      if (order.packStatus !== "LOLOS") {
-        showToast("Pesanan hanya boleh diserahkan setelah kemasan LOLOS.", true);
-        return;
-      }
-
-      const handler = document.getElementById(`p5Handler-${orderId}`).value.trim();
-      const proof = document.getElementById(`p5Proof-${orderId}`).value.trim();
-      const finalStatus = document.getElementById(`p5Final-${orderId}`).value;
-
-      if (!handler || !proof) {
-        showToast("Nama kurir/penerima dan bukti serah terima wajib diisi.", true);
-        return;
-      }
-
-      order.status = finalStatus;
-      const t = nowLabel();
-
-      const rec = {
-        orderId,
-        method: order.deliveryMethod,
-        handler,
-        proof,
-        status: finalStatus,
-        updatedAt: t
-      };
-
-      const idx = state.handovers.findIndex((h) => h.orderId === orderId);
-      if (idx >= 0) state.handovers[idx] = rec;
-      else state.handovers.unshift(rec);
-
-      if (order.deliveryMethod === "ANTAR") {
-        recordFlow(25, `Data paket ${orderId} tujuan ${order.address} dikirim ke Kurir (${handler})`);
-      }
-      recordFlow(26, `Bukti serah terima (${proof}) diterima P5 oleh ${handler}`);
-      recordFlow(27, `Data serah terima ${orderId} disimpan ke DS4`);
-      recordFlow(28, `Status penyerahan ${orderId} di DS1 diperbarui menjadi ${finalStatus}`);
-      recordFlow(29, `Status pesanan ${orderId} (${finalStatus}) diinformasikan ke ${order.customerName}`);
-
-      saveState();
-      renderAll();
-      showToast(`Serah terima ${orderId} dicatat (${finalStatus}).`);
-    };
-
-    // Data stores
-    function renderDataStores() {
-      document.getElementById("ds1Body").innerHTML = state.orders
-        .map(
-          (o) => `
-        <tr>
-          <td class="mono"><strong>${o.id}</strong></td>
-          <td>${o.date}</td>
-          <td>${o.customerName}</td>
-          <td>${o.contact}</td>
-          <td>${itemsText(o)}</td>
-          <td>${o.deliveryMethod}</td>
-          <td>${o.address || "-"}</td>
-          <td><strong>${formatRp(o.total)}</strong></td>
-          <td>${statusBadge(o.status)}</td>
-        </tr>
-      `
-        )
-        .join("");
-
-      document.getElementById("ds2Body").innerHTML = state.payments
-        .map(
-          (p) => `
-        <tr>
-          <td class="mono">${p.payId}</td>
-          <td class="mono"><strong>${p.orderId}</strong></td>
-          <td>${formatRp(p.amount)}</td>
-          <td>${p.method} <span class="muted">(${p.proof})</span></td>
-          <td>${statusBadge(p.status)}</td>
-          <td>${p.note || "-"}</td>
-        </tr>
-      `
-        )
-        .join("");
-
-      document.getElementById("ds3Body").innerHTML = ["PARFAIT", "BANANA"]
-        .map((key) => {
-          const s = state.stocks[key];
-          return `
-          <tr>
-            <td class="mono">${s.code}</td>
-            <td><strong>${s.name}</strong></td>
-            <td>${s.initial}</td>
-            <td>${s.out}</td>
-            <td><strong>${Math.max(0, s.initial - s.out)}</strong></td>
-          </tr>
-        `;
-        })
-        .join("");
-
-      document.getElementById("ds4Body").innerHTML = state.handovers.length
-        ? state.handovers
-            .map(
-              (h) => `
-          <tr>
-            <td class="mono"><strong>${h.orderId}</strong></td>
-            <td>${h.method}</td>
-            <td>${h.handler}</td>
-            <td>${h.proof}</td>
-            <td>${statusBadge(h.status)}</td>
-            <td class="muted">${h.updatedAt}</td>
-          </tr>
-        `
-            )
-            .join("")
-        : `<tr><td colspan="6" class="muted" style="text-align:center;padding:14px;">Belum ada data serah terima.</td></tr>`;
-
-      document.getElementById("ds5Body").innerHTML = state.finances
-        .map(
-          (f) => `
-        <tr>
-          <td class="mono">${f.trxId}</td>
-          <td class="mono"><strong>${f.orderId}</strong></td>
-          <td><strong>${formatRp(f.amount)}</strong></td>
-          <td>${statusBadge(f.paymentStatus)}</td>
-          <td class="muted">${f.time}</td>
-        </tr>
-      `
-        )
-        .join("");
-    }
-
-    // Flows 1-29
-    function renderFlows() {
-      const q = (document.getElementById("flowSearch").value || "").toLowerCase().trim();
-      const mode = document.getElementById("flowFilterMode").value;
-
-      const rows = FLOW_DEFINITIONS.filter((f) => {
-        const act = state.flowActivity[f.no] || { count: 0 };
-        if (mode === "TRIGGERED" && act.count <= 0) return false;
-        if (!q) return true;
-        return (
-          String(f.no).includes(q) ||
-          f.from.toLowerCase().includes(q) ||
-          f.to.toLowerCase().includes(q) ||
-          f.name.toLowerCase().includes(q) ||
-          f.summary.toLowerCase().includes(q)
-        );
+    document.querySelectorAll(".chip[data-sample]").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const id = chip.getAttribute("data-sample");
+        document.getElementById("trackInput").value = id;
+        renderTrack(id);
       });
-
-      document.getElementById("flowsMasterBody").innerHTML = rows
-        .map((f) => {
-          const act = state.flowActivity[f.no] || { count: 0, lastTime: "-", lastDetail: "-" };
-          const badge =
-            act.count > 0
-              ? `<span class="badge b-ready">Aktif (${act.count}x)</span>`
-              : `<span class="badge b-wait">Belum Terpicu</span>`;
-          return `
-          <tr>
-            <td class="mono"><strong>${f.no}</strong></td>
-            <td><span class="mono">${f.from}</span></td>
-            <td><strong>${f.name}</strong></td>
-            <td><span class="mono">${f.to}</span></td>
-            <td>${f.summary}</td>
-            <td>${badge}</td>
-            <td><span class="muted">${act.lastTime}</span><br>${act.lastDetail || "-"}</td>
-          </tr>
-        `;
-        })
-        .join("");
-    }
-
-    // Export / Import / Reset
-    document.getElementById("btnExportJson").addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "heltytie-dfd-simulasi.json";
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast("Data simulasi berhasil diexport ke JSON.");
     });
 
-    document.getElementById("btnTriggerImport").addEventListener("click", () => {
-      document.getElementById("fileImportJson").click();
-    });
-
-    document.getElementById("fileImportJson").addEventListener("change", (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const parsed = JSON.parse(reader.result);
-          if (!parsed.orders || !parsed.stocks || !parsed.flowActivity) {
-            throw new Error("Struktur JSON tidak sesuai.");
-          }
-          saveState(parsed);
-          renderAll();
-          showToast("Data JSON berhasil diimport.");
-        } catch (err) {
-          showToast("Gagal mengimport file JSON: " + err.message, true);
-        }
-      };
-      reader.readAsText(file);
-      e.target.value = "";
-    });
-
-    document.getElementById("btnResetDemo").addEventListener("click", () => {
-      const fresh = createInitialState();
-      saveState(fresh);
-      renderAll();
-      showToast("Data simulasi direset ke kondisi awal (HLT-001 s.d. HLT-005).");
-    });
-
-    document.querySelectorAll(".nav-tab").forEach((btn) => {
-      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-    });
-
-    document.querySelectorAll("[data-jump]").forEach((el) => {
-      el.addEventListener("click", () => switchTab(el.dataset.jump));
-    });
-
-    document.getElementById("dashSearch").addEventListener("input", renderDashboard);
-    document.getElementById("dashStatusFilter").addEventListener("change", renderDashboard);
-    document.getElementById("flowSearch").addEventListener("input", renderFlows);
-    document.getElementById("flowFilterMode").addEventListener("change", renderFlows);
-
-    // Init
-    updateP1Total();
-    toggleP1Address();
-    renderAll();
+    renderMenu();
+    renderCart();
+    document.getElementById("trackInput").value = "HLT-002";
+    renderTrack("HLT-002");
   </script>
 </body>
 </html>
